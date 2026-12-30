@@ -37,6 +37,16 @@ Use the same app version on Windows 10 or 11. One instance runs per Windows user
 - Names are limited to 32 characters; messages to 2,000 characters and 24 lines. Each window keeps at most 200 recent events in memory, timestamped at local receipt. New participants get no earlier messages. A sent message indicates room acceptance, not a read receipt. An unconfirmed draft may have arrived before a disconnect.
 - There is no transcript, invitation or name saved by Chatter. Appearance and a session lock live under `%LOCALAPPDATA%\Rusty\LocalNetworkChatter`. Copies you put on the Windows clipboard and any copies made by other participants are outside the app’s control.
 
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
+
 ## Build
 
 Use stable Rust with the relevant MSVC target, Visual Studio C++ Build Tools (including the target architecture), the Windows SDK and PowerShell. From the repository root:
