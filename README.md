@@ -1,0 +1,62 @@
+<p align="center"><img src="docs/images/banner.svg" width="100%" alt="Rusty Local Network Chatter: Chat directly with a teammate on your LAN"></p>
+<h1 align="center"><img src="docs/images/icon.svg" width="40" height="40" align="middle" alt=""> Rusty Local Network Chatter</h1>
+<p align="center"><a href="#windows-downloads">Install</a> &middot; <a href="#get-started">Get started</a> &middot; <a href="#connection-and-privacy">Privacy</a> &middot; <a href="#build">Build</a> &middot; <a href="https://github.com/rusty-win-tools/LocalNetworkChatter/blob/main/docs/images/icon.ico?raw=true">Windows icon</a></p>
+
+Start a private, short-lived text room for up to eight people on a trusted local network. No account, hosted chat service or internet connection is needed.
+
+## Windows downloads
+
+Sign in to GitHub with access to this repository. Check **Settings > System > About > System type** if you're unsure which file to use.
+
+| Your PC | Installer | Portable |
+| --- | --- | --- |
+| Intel or AMD (x64) | [Install x64](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest/download/LocalNetworkChatter-windows-x64.msi) | [x64 ZIP](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest/download/LocalNetworkChatter-windows-x64.zip) |
+| Windows on Arm (ARM64) | [Install ARM64](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest/download/LocalNetworkChatter-windows-arm64.msi) | [ARM64 ZIP](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest/download/LocalNetworkChatter-windows-arm64.zip) |
+
+- **Installer:** Close the app before updating. Run the MSI, then open **Rusty Local Network Chatter** from Start. It installs for your account only. Uninstall in **Settings > Apps** without removing your data or portable copies.
+- **Portable:** Extract the ZIP to a folder and run `LocalNetworkChatter.exe`. No setup is required.
+
+The [latest release](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest) includes standalone executables and checksums.
+To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt`.
+
+Use the same app version on Windows 10 or 11. One instance runs per Windows user.
+
+## Get started
+
+1. **Host:** In **Chat → Start a room**, enter a display name and this PC’s private IPv4 address. Find it under **Windows Settings → Network & internet → Wi-Fi or Ethernet → Properties**. Choose **Start room**.
+2. Send **both** the copied address and **Copy invitation** text to your intended guests over a trusted private channel. The address does not include a port. Keep invitations out of public chats and clear clipboard history if appropriate.
+3. **Guest:** Choose **Join a room**, enter a distinct display name, type the exact host address, paste the entire `RLC1-` invitation and choose **Join room**. Check the people list before sharing anything.
+4. Enter inserts a line break. **Ctrl+Enter** starts, joins or sends. Select text to copy, or right-click a message to copy it. **Ctrl+1 / 2 / 3** switch between chat, room details and the guide; **Ctrl+B** toggles the sidebar.
+5. **Leave room** disconnects a guest. **Stop room** disconnects everyone and expires the invitation. **Clear & return** discards the in-memory view and draft. Closing Chatter disconnects; it does not minimize to a service.
+
+## Connection and privacy
+
+- Startup is offline. Hosting binds only the entered address on **TCP 47381**. Joining contacts only the entered address. There is no discovery, automatic reconnect, DNS lookup, cloud relay, remote control or file transfer.
+- Use private IPv4 (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`). Loopback such as `127.0.0.1` stays on that PC. Public addresses, hostnames, IPv6, link-local and addresses ending in `.0` or `.255` are unsupported. Windows Firewall, Wi-Fi isolation or network policy may block connections. Check the host, address, invitation and network permissions; the app does not change firewall settings.
+- Each room creates fresh keys. The invitation contains the address, host public key and random pairing secret for the `snow` library’s **Noise NKpsk0** protocol. Each guest has an authenticated, encrypted connection **to the host**. The host sees and distributes room messages; this is not guest-to-guest end-to-end encryption. Anyone with the current invitation and access to the address can join. Names are not verified identities. Stop and restart to revoke an invitation.
+- Names are limited to 32 characters; messages to 2,000 characters and 24 lines. Each window keeps at most 200 recent events in memory, timestamped at local receipt. New participants get no earlier messages. A sent message indicates room acceptance, not a read receipt. An unconfirmed draft may have arrived before a disconnect.
+- There is no transcript, invitation or name saved by Chatter. Appearance and a session lock live under `%LOCALAPPDATA%\Rusty\LocalNetworkChatter`. Copies you put on the Windows clipboard and any copies made by other participants are outside the app’s control.
+
+## Build
+
+Use stable Rust with the relevant MSVC target, Visual Studio C++ Build Tools (including the target architecture), the Windows SDK and PowerShell. From the repository root:
+
+```powershell
+cargo test --locked
+.\release.ps1
+```
+
+Tests use isolated, short-lived loopback rooms, not your LAN. The release script checks formatting, tests and Clippy, then builds a static-CRT portable ZIP under `dist`. Use `.\release.ps1 -Architecture x64` or `.\release.ps1 -Architecture arm64` to select a target. Cross-compiled tests need to run on the target architecture.
+
+### Build the Windows installer
+
+From the repository root in PowerShell 7.3 or later, with the .NET 8 SDK or newer:
+
+```powershell
+.\release.ps1 -Architecture x64
+.\installer\build.ps1 -Architecture x64
+```
+
+Use `arm64` in both commands for Windows on Arm. The installer script restores WiX 5.0.2
+in a temporary folder and checks the packaged executable against the ZIP before writing
+the MSI to `dist`.
