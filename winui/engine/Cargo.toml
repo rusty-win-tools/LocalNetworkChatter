@@ -1,0 +1,23 @@
+[package]
+name = "rusty-localnetworkchatter-engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/chatter.rs"
+test = false
+doctest = false
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.4"
+snow = "0.10"
+tokio = { version = "1", features = ["rt", "macros", "net", "time", "sync", "io-util"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+zeroize = "1"
