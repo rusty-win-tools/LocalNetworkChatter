@@ -6,7 +6,7 @@ Start a private, short-lived text room for up to eight people on a trusted local
 
 ## Windows downloads
 
-Sign in to GitHub with access to this repository. Check **Settings > System > About > System type** if you're unsure which file to use.
+Choose the download that matches **Settings > System > About > System type**. No GitHub account is required.
 
 | Your PC | Installer | Portable |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ Sign in to GitHub with access to this repository. Check **Settings > System > Ab
 - **Portable:** Extract the ZIP to a folder and run `LocalNetworkChatter.exe`. No setup is required.
 
 The [latest release](https://github.com/rusty-win-tools/LocalNetworkChatter/releases/latest) includes standalone executables and checksums.
-To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt`.
+To verify an MSI, ZIP or EXE, open PowerShell in your download folder and run
+`Get-FileHash .\LocalNetworkChatter-windows-x64.msi -Algorithm SHA256`, replacing the filename with yours.
+Compare the hash with the entry for that filename in `SHA256SUMS.txt` from the same release.
 
 Use the same app version on Windows 10 or 11. One instance runs per Windows user.
 
@@ -36,6 +38,16 @@ Use the same app version on Windows 10 or 11. One instance runs per Windows user
 - Each room creates fresh keys. The invitation contains the address, host public key and random pairing secret for the `snow` library’s **Noise NKpsk0** protocol. Each guest has an authenticated, encrypted connection **to the host**. The host sees and distributes room messages; this is not guest-to-guest end-to-end encryption. Anyone with the current invitation and access to the address can join. Names are not verified identities. Stop and restart to revoke an invitation.
 - Names are limited to 32 characters; messages to 2,000 characters and 24 lines. Each window keeps at most 200 recent events in memory, timestamped at local receipt. New participants get no earlier messages. A sent message indicates room acceptance, not a read receipt. An unconfirmed draft may have arrived before a disconnect.
 - There is no transcript, invitation or name saved by Chatter. Appearance and a session lock live under `%LOCALAPPDATA%\Rusty\LocalNetworkChatter`. Copies you put on the Windows clipboard and any copies made by other participants are outside the app’s control.
+
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
 
 ## Build
 
