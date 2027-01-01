@@ -38,11 +38,18 @@ Use the same app version on Windows 10 or 11. One instance runs per Windows user
 
 ## Connection and privacy
 
-- Startup is offline. Hosting binds only the entered address on **TCP 47381**. Joining contacts only the entered address. There is no discovery, automatic reconnect, DNS lookup, cloud relay, remote control or file transfer.
+- Startup is offline unless you enable automatic update checks. Hosting binds only the entered address on **TCP 47381**. Joining contacts only the entered address. Chat uses no discovery, automatic reconnect, DNS lookup, cloud relay, remote control or file transfer.
 - Use private IPv4 (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`). Loopback such as `127.0.0.1` stays on that PC. Public addresses, hostnames, IPv6, link-local and addresses ending in `.0` or `.255` are unsupported. Windows Firewall, Wi-Fi isolation or network policy may block connections. Check the host, address, invitation and network permissions; the app does not change firewall settings.
 - Each room creates fresh keys. The invitation contains the address, host public key and random pairing secret for the `snow` library’s **Noise NKpsk0** protocol. Each guest has an authenticated, encrypted connection **to the host**. The host sees and distributes room messages; this is not guest-to-guest end-to-end encryption. Anyone with the current invitation and access to the address can join. Names are not verified identities. Stop and restart to revoke an invitation.
 - Names are limited to 32 characters; messages to 2,000 characters and 24 lines. Each window keeps at most 200 recent events in memory, timestamped at local receipt. New participants get no earlier messages. A sent message indicates room acceptance, not a read receipt. An unconfirmed draft may have arrived before a disconnect.
 - There is no transcript, invitation or name saved by Chatter. Appearance and a session lock live under `%LOCALAPPDATA%\Rusty\LocalNetworkChatter.WinUI`. Copies you put on the Windows clipboard and any copies made by other participants are outside the app’s control.
+
+## App updates
+
+**App updates > Check for updates** compares this copy with the latest stable release on GitHub.
+Turn on **Check automatically** for daily checks while the app is open and an in-app notice for each new version.
+Checks are optional and off by default. They request only this app's public release address, never upload
+your files or install anything. Check preferences and results are saved locally.
 
 ## Worksets and offline guide
 
