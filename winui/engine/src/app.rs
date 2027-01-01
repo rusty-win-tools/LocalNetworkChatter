@@ -160,7 +160,7 @@ impl Engine {
             .truncate(false)
             .open(crate::data_dir()?.join("room.lock"))?;
         lock.try_lock()
-            .context("Another preview window has an active room.")?;
+            .context("Another chat window has an active room.")?;
         let session = Session::start(&self.revision, plan).map_err(anyhow::Error::msg)?;
         self.room_lock = Some(lock);
         self.session = Some(session);
